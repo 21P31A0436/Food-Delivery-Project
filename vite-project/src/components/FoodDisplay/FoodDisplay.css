@@ -1,0 +1,46 @@
+.food-display{
+    margin-top: 30px;
+}
+.food-display h2{
+    font-size: max(2vw,24px);
+    font-weight: 600;
+}
+
+.food-display-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+    margin-top:30px ;
+    gap: 30px;
+    row-gap: 50px;
+}
+.food-display-list:has(.no-dishes){
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    height: 40vh; /* pushes message toward middle of page */
+    text-align: center;
+}
+/* Center the "No dishes found" message */
+.no-dishes {
+    /* margin-left: 120px; */
+    margin: 0; 
+    font-size: 1.4rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ddd;
+    border-top-color: #ff6600;
+    border-radius: 50%;
+    margin: 30px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to {
+        transform: rotate(360deg);
+    }
+}

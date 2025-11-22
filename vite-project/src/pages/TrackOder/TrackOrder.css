@@ -1,0 +1,144 @@
+.track-order-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.eta-box {
+  display: flex;
+  align-items: center;
+  background: #fff5e6;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  flex: no-wrap;
+}
+
+.timeline.horizontal {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-top: 40px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+}
+
+.icon-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.icon-wrap img {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+.step .pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,165,0,0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.2s infinite;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+}
+
+.step p { font-weight: 500; margin: 0; }
+.step .timestamp { font-size: 12px; color: gray; margin-top: 3px; }
+
+.line {
+  height: 4px;
+  background: #e0e0e0;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  z-index: 0;
+}
+
+.line.filled { background: orange; }
+
+.step.active p { font-weight: bold; }
+.step.current p { color: orange; }
+
+/* Moving delivery bike */
+.moving-bike {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  transition: left 1s ease;
+  z-index: 5;
+}
+
+.moving-bike img {
+  width: 30px;
+  height: 30px;
+}
+
+
+/* BASE LINE */
+.line-base {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: #e0e0e0;
+  z-index: 0;
+}
+
+/* FILLED (ORANGE) LINE */
+.line-filled {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 4px;
+  background: orange;
+  z-index: 1;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Dot instead of image */
+.circle {
+  width: 18px;
+  height: 18px;
+  background: #e0e0e0;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.step.active .circle {
+  background: orange;
+}
+
+.step.current .circle {
+  background: #ff8c00;
+  box-shadow: 0 0 8px rgba(255, 140, 0, 0.6);
+}
+
+/* Time under the dots */
+.timestamp {
+  font-size: 12px;
+  margin-top: 6px;
+  color: gray;
+}
